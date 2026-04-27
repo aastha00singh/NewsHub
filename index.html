@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsHub - Your Daily News Digest | Aaj Tak & Global Sources</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://aajtak.intellectualproperty.one/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-newspaper"></i>
+                    <span>NewsHub</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link active" data-category="general">Home</a></li>
+                    <li><a href="#" class="nav-link" data-category="business">Business</a></li>
+                    <li><a href="#" class="nav-link" data-category="entertainment">Entertainment</a></li>
+                    <li><a href="#" class="nav-link" data-category="sports">Sports</a></li>
+                    <li><a href="#" class="nav-link" data-category="technology">Technology</a></li>
+                    <li><a href="#" class="nav-link" data-category="india">India</a></li>
+                    <li><a href="#" class="nav-link" data-category="aajtak">Aaj Tak</a></li>
+                </ul>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search news...">
+                    </div>
+                    <div class="mode-toggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Stay Informed with Global News</h1>
+            <p>Aaj Tak & World-class sources delivering real-time updates 24/7</p>
+            <div class="hero-stats">
+                <span>🔥 <strong>Live</strong> Updates</span>
+                <span>🌍 <strong>Global</strong> Coverage</span>
+                <span>⚡ <strong>Instant</strong> Alerts</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breaking News Ticker -->
+    <div class="ticker">
+        <div class="ticker-content" id="tickerContent">
+            <!-- Breaking news will load here -->
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Featured News -->
+        <section class="featured">
+            <div class="container">
+                <h2>Featured Stories</h2>
+                <div class="featured-grid" id="featuredNews">
+                    <!-- Featured news cards -->
+                </div>
+            </div>
+        </section>
+
+        <!-- News Grid -->
+        <section class="news-grid-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="newsTitle">Top Headlines</h2>
+                    <div class="news-controls">
+                        <button class="control-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                        <button class="control-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+                        <button class="sort-btn" id="sortBtn">
+                            <span>Latest</span> <i class="fas fa-sort"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="news-grid" id="newsGrid">
+                    <!-- News articles will load here -->
+                </div>
+                <div class="loading" id="loadingSpinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Loading latest news...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sources Section -->
+        <section class="sources">
+            <div class="container">
+                <h2>Our Sources</h2>
+                <div class="sources-grid">
+                    <div class="source-card aajtak">
+                        <i class="fab fa-hindustantimes"></i>
+                        <h3>Aaj Tak</h3>
+                        <p>India's #1 Hindi News Channel</p>
+                    </div>
+                    <div class="source-card">
+                        <i class="fas fa-globe"></i>
+                        <h3>Global Sources</h3>
+                        <p>BBC, CNN, Reuters & more</p>
+                    </div>
+                    <div class="source-card">
+                        <i class="fas fa-newspaper"></i>
+                        <h3>Premium Partners</h3>
+                        <p>Curated quality journalism</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Article Modal -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="article-header">
+                <img id="modalImage" src="" alt="">
+                <div class="article-meta">
+                    <h2 id="modalTitle"></h2>
+                    <div class="article-info">
+                        <span id="modalSource"></span>
+                        <span id="modalTime"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="article-body" id="modalContent"></div>
+            <div class="article-actions">
+                <button class="action-btn bookmark-btn" id="bookmarkBtn">
+                    <i class="far fa-bookmark"></i> Save
+                </button>
+                <button class="action-btn share-btn" id="shareBtn">
+                    <i class="fas fa-share"></i> Share
+                </button>
+                <button class="action-btn audio-btn" id="audioBtn">
+                    <i class="fas fa-volume-up"></i> Read Aloud
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <i class="fas fa-times"></i>
+        </div>
+        <div class="sidebar-content">
+            <h3>Quick Actions</h3>
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="loadCategory('aajtak')">
+                    <i class="fas fa-broadcast-tower"></i> Aaj Tak Live
+                </button>
+                <button class="quick-btn" onclick="loadCategory('india')">
+                    <i class="fas fa-flag"></i> India News
+                </button>
+                <button class="quick-btn" onclick="loadBreakingNews()">
+                    <i class="fas fa-bolt"></i> Breaking News
+                </button>
+                <button class="quick-btn" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon"></i> Dark Mode
+                </button>
+            </div>
+            <div class="bookmarks-section">
+                <h4>Saved Articles</h4>
+                <div id="bookmarksList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
